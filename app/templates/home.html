@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connectly | Home</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h1 class="logo">connect<span>ly.</span></h1>
+
+        <nav>
+            <a class="active" href="#"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#"><i class="fa-regular fa-compass"></i> Explore</a>
+            <a href="#"><i class="fa-regular fa-heart"></i> Notifications</a>
+            <a href="#"><i class="fa-regular fa-bookmark"></i> Saved</a>
+            <a href="#"><i class="fa-regular fa-user"></i> Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+        </div>
+    </aside>
+
+
+    <main class="feed">
+
+        <header class="topbar">
+            <div>
+                <h2>Discover</h2>
+                <p>Explore what's happening today.</p>
+            </div>
+
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search posts...">
+            </div>
+        </header>
+
+
+        <section class="welcome">
+            <div>
+                <h2>Your world, your stories.</h2>
+                <p>Share your thoughts and discover new perspectives.</p>
+            </div>
+            <i class="fa-solid fa-earth-americas"></i>
+        </section>
+
+
+        <section class="posts-section">
+
+            <div class="section-heading">
+                <h2>Latest posts</h2>
+                <span>{{ posts|length }} posts</span>
+            </div>
+
+            {% for post in posts %}
+
+                <article class="post-card">
+
+                    <div class="post-header">
+                        <div class="avatar">
+                            {{ post.author.username|first|upper }}
+                        </div>
+
+                        <div class="author-info">
+                            <h3>{{ post.author.username }}</h3>
+                            <span>
+                                {{ post.location }} ·
+                                {{ post.created_at|timesince }} ago
+                            </span>
+                        </div>
+
+                        <button class="more-btn">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </button>
+                    </div>
+
+
+                    <div class="post-media">
+
+                        {% for media in post.media.all %}
+
+                            {% if media.media_type == 'image' %}
+                                <img src="{{ media.media_file.url }}" alt="Post image">
+
+                            {% elif media.media_type == 'video' %}
+                                <video controls>
+                                    <source src="{{ media.media_file.url }}">
+                                </video>
+                            {% endif %}
+
+                        {% empty %}
+                            <div class="no-media">
+                                <i class="fa-regular fa-image"></i>
+                                <p>No media available</p>
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="post-content">
+
+                        <div class="post-actions">
+                            <button><i class="fa-regular fa-heart"></i></button>
+                            <button><i class="fa-regular fa-comment"></i></button>
+                            <button><i class="fa-regular fa-paper-plane"></i></button>
+
+                            <button class="save-btn">
+                                <i class="fa-regular fa-bookmark"></i>
+                            </button>
+                        </div>
+
+                        <p class="caption">
+                            <strong>{{ post.author.username }}</strong>
+                            {{ post.caption }}
+                        </p>
+
+                        {% if post.allow_comments %}
+                            <span class="comments-link">View comments</span>
+                        {% else %}
+                            <span class="comments-link">Comments are disabled</span>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-state">
+                    <i class="fa-regular fa-images"></i>
+                    <h3>No posts yet</h3>
+                    <p>Be the first to share something!</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
